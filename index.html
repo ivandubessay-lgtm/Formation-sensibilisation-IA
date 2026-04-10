@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensibilisation à la sécurité des données sur l'IA</title>
+    <style>
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f3f0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #00426B 0%, #006494 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .accroche {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #00426B;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #F7B500;
+            padding-left: 1rem;
+        }
+
+        /* Info pratiques */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 3px solid #F7B500;
+        }
+
+        .info-card strong {
+            color: #00426B;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            color: #475569;
+        }
+
+        /* Accordéon Programme */
+        .accordion {
+            margin-top: 1rem;
+        }
+
+        .accordion-item {
+            margin-bottom: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #ffffff;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            font-weight: 500;
+            color: #00426B;
+        }
+
+        .accordion-header:hover {
+            background: #FFF8E7;
+        }
+
+        .accordion-header::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.active::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .accordion-body ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .accordion-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Vidéo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        /* Carte */
+        .map-container {
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* Boutons téléchargement */
+        .download-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 1.5rem;
+            background: #00426B;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(0, 66, 107, 0.3);
+            gap: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: #F7B500;
+            color: #00426B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(247, 181, 0, 0.4);
+        }
+
+        .btn-download::before {
+            content: '📄';
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #F7B500;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            color: #F7B500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFD966;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .accroche {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibilité */
+        :focus {
+            outline: 3px solid #F7B500;
+            outline-offset: 2px;
+        }
+
+        a:focus,
+        button:focus {
+            outline: 3px solid #F7B500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Logo APF France Handicap" class="logo">
+            <h1>Sensibilisation à la sécurité des données sur l'IA</h1>
+            <p class="accroche">Formation pratique destinée aux professionnels du médico-social. Maîtrisez les enjeux de sécurité et de confidentialité liés à l'intelligence artificielle dans votre pratique quotidienne.</p>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="container">
+        
+        <!-- Informations pratiques -->
+        <section>
+            <h2>Informations pratiques</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <strong>📅 Date et horaires</strong>
+                    <p>25 avril 2026<br>10h00 - 12h00<br>(pause de 15 min incluse)</p>
+                </div>
+                <div class="info-card">
+                    <strong>📍 Lieu</strong>
+                    <p>Foyer Bourgarel<br>Rue des Bas Menus<br>28000 Chartres</p>
+                </div>
+                <div class="info-card">
+                    <strong>⏱️ Durée</strong>
+                    <p>2 heures<br>Formation interactive et pratique</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programme -->
+        <section>
+            <h2>Programme de la formation</h2>
+            <p style="margin-bottom: 1.5rem; color: #475569;">Formation structurée selon la taxonomie de Bloom : <strong>Identifier → Distinguer → Appliquer → Analyser → Adapter</strong></p>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Introduction et cadrage (15 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Identifier les enjeux liés à l'IA en contexte médico-social</p>
+                            <p><strong>Objectif :</strong> Citer au moins 2 risques liés à l'usage de l'IA sur des données patients</p>
+                            <ul>
+                                <li>Icebreaker interactif : "Avez-vous déjà utilisé une IA ?"</li>
+                                <li>Présentation du contexte de l'IA en santé</li>
+                                <li>Mini débat : bénéfices vs risques</li>
+                                <li>Mise en confiance (droit à l'erreur)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Séquence 1 : Prise de conscience des risques (25 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Identifier une situation à risque</p>
+                            <p><strong>Objectif :</strong> Identifier au moins 4 situations à risque sur 5 cas proposés</p>
+                            <ul>
+                                <li>Scénario choc : cas réel de copie de dossier patient dans une IA</li>
+                                <li>Jeu interactif "Risque ou pas risque ?"</li>
+                                <li>Travail en binôme puis restitution collective</li>
+                                <li>Débrief guidé par le formateur</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Séquence 2 : Comprendre les données sensibles (25 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Distinguer données sensibles / non sensibles</p>
+                            <p><strong>Objectif :</strong> Classer correctement 8 éléments sur 10 dans la bonne catégorie</p>
+                            <ul>
+                                <li>Jeu de tri : cartes avec types de données</li>
+                                <li>Manipulation physique ou numérique</li>
+                                <li>Feedback immédiat du formateur</li>
+                                <li>Reformulation simple avec exemples métier</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Séquence 3 : Appliquer la charte au quotidien (25 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Appliquer les règles d'usage</p>
+                            <p><strong>Objectif :</strong> Corriger 3 situations sur 4 en respectant la charte</p>
+                            <ul>
+                                <li>Cas pratiques : mail, compte rendu, recherche IA</li>
+                                <li>Travail en petits groupes</li>
+                                <li>Correction collective</li>
+                                <li>Traduction de la charte en "règles simples terrain" (visuel)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Séquence 4 : Mise en situation globale (25 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Analyser une pratique (niveau intermédiaire)</p>
+                            <p><strong>Objectif :</strong> Identifier au moins 3 erreurs dans une situation complète</p>
+                            <ul>
+                                <li>Étude de cas complète (situation réaliste)</li>
+                                <li>Travail en groupe</li>
+                                <li>Restitution orale</li>
+                                <li>Feedback structuré du formateur</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Conclusion / Engagement / Questions (20 min)
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Compétence :</strong> Adapter ses pratiques (amorçage)</p>
+                            <p><strong>Objectif :</strong> Formuler 2 actions concrètes applicables dès le retour terrain</p>
+                            <ul>
+                                <li>Synthèse visuelle : 5 règles clés à retenir</li>
+                                <li>Tour de table : "ce que je change demain"</li>
+                                <li>Session questions/réponses</li>
+                                <li>Évaluation rapide (quiz ou oral)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #FFF8E7; border-radius: 6px; border-left: 4px solid #F7B500;">
+                <h3 style="color: #00426B; margin-bottom: 1rem;">Points forts de la formation</h3>
+                <ul style="margin-left: 1.5rem; color: #475569;">
+                    <li>Progression pédagogique selon Bloom : Identifier → Distinguer → Appliquer → Analyser → Adapter</li>
+                    <li>Alternance rythmée et courte (adaptée aux professionnels)</li>
+                    <li><strong>80% pratique / 20% apport</strong> : formation active et participative</li>
+                    <li>Intégration directe de la charte en usage réel</li>
+                    <li>Conformité Qualiopi / RS7138</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Mot du formateur -->
+        <section>
+            <h2>Mot du formateur</h2>
+            <p>Découvrez l'approche pédagogique de cette formation et les objectifs que nous atteindrons ensemble.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/ZP7T6WAK3Ow" 
+                    title="Présentation de la formation" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Localisation -->
+        <section>
+            <h2>Localisation</h2>
+            <p><strong>Foyer Bourgarel</strong> - Rue des Bas Menus, 28000 Chartres</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2663.5!2d1.4877!3d48.4467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e3a18b5b5b5b5b%3A0x0!2zNDjCsDI2JzQ4LjAiTiAxwrAyOScxNS43IkU!5e0!3m2!1sfr!2sfr!4v1234567890" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Documents -->
+        <section>
+            <h2>Documents à télécharger</h2>
+            <p>Téléchargez les ressources de la formation pour préparer votre venue.</p>
+            <div class="download-section">
+                <a href="programme.pdf" class="btn-download" download>Programme détaillé</a>
+                <a href="livret-stagiaire.pdf" class="btn-download" download>Livret stagiaire</a>
+                <a href="charte.pdf" class="btn-download" download>Charte éthique</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact formateur</h3>
+                <p>
+                    <strong>Ivan Dubessay</strong><br>
+                    📧 <a href="mailto:id@gma.com">id@gma.com</a><br>
+                    📞 <a href="tel:0707070707">07 07 07 07 07</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Accessibilité & Handicap</h3>
+                <p>
+                    Nous nous engageons à rendre nos formations accessibles à tous.<br>
+                    <a href="https://www.valeurs-et-talents.fr/qui-sommes-nous/nos-engagements-sur-le-handicap/" target="_blank" rel="noopener">
+                        → Notre politique d'inclusion et gestion du handicap
+                    </a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Organisme de formation</h3>
+                <p>
+                    <strong>APF France Handicap</strong><br>
+                    Valeurs & Talents<br>
+                    Formation professionnelle continue<br>
+                    Certification Qualiopi
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 APF France Handicap - Valeurs & Talents - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- Script pour l'accordéon -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const headers = document.querySelectorAll('.accordion-header');
+            
+            headers.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+                    
+                    // Fermer tous les accordéons
+                    document.querySelectorAll('.accordion-header').forEach(h => {
+                        h.classList.remove('active');
+                        h.nextElementSibling.classList.remove('active');
+                    });
+                    
+                    // Ouvrir l'accordéon cliqué si il était fermé
+                    if (!isActive) {
+                        this.classList.add('active');
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
